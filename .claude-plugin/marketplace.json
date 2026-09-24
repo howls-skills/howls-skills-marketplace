@@ -1,0 +1,57 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "howls-skills",
+  "description": "Skill cá nhân của Howl: bootstrap Claude Code, PM điều phối team agent qua Herdr và bộ skill soạn tài liệu dạy học Toán và Tin học tiếng Việt.",
+  "owner": {
+    "name": "Howl"
+  },
+  "plugins": [
+    {
+      "name": "howls-claude-init",
+      "description": "Bootstrap Claude Code trên máy mới: settings.json, CLAUDE.md, marketplace, plugin, skill, MCP server, alias shell. Một script idempotent, chạy lại an toàn.",
+      "source": {
+        "source": "url",
+        "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-claude-init.git"
+      },
+      "version": "1.0.1",
+      "category": "productivity",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "howls-herdr",
+      "description": "Claude làm PM kiêm BA điều phối team agy qua Herdr: dev (gemini mới nhất, task khó dùng opus) chạy song song trên worktree riêng, tester, reviewer; mọi worker bypass quyền, lập plan ở plan mode để PM duyệt rồi mới làm; PM không polling mà chờ theo sự kiện kèm timeout, review độc lập và test full chạy nền; quy trình spec + plan → build → test với 2 gate duyệt, kèm battle review tuỳ chọn (defender bảo vệ plan, tester công kích, xem realtime qua pane live) trước gate plan.",
+      "source": {
+        "source": "url",
+        "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-herdr.git"
+      },
+      "version": "8.0.1",
+      "category": "productivity",
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "howls-teacher",
+      "description": "Soạn tài liệu dạy học Toán tiếng Việt: giáo án chuyên đề, phiếu bài tập, đề kiểm tra, giải & chấm bài; bộ 7 file tài liệu mỗi buổi dạy Tin học (giáo án, slide, sản phẩm mẫu, đề luyện + đáp án, phiếu + đáp án); đặt/đổi chữ ký giáo viên bằng chat (howls-signature).",
+      "source": {
+        "source": "url",
+        "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-teacher.git"
+      },
+      "version": "3.0.1",
+      "category": "education",
+      "skills": [
+        "./skills/howls-core",
+        "./skills/howls-signature",
+        "./skills/math-knowledge",
+        "./skills/math-mcq",
+        "./skills/math-essay",
+        "./skills/math-worksheet",
+        "./skills/math-lesson-plan",
+        "./skills/math-solver-grader",
+        "./skills/it-lesson-plan"
+      ]
+    }
+  ]
+}
