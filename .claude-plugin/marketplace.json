@@ -21,12 +21,12 @@
     },
     {
       "name": "howls-herdr",
-      "description": "Claude làm PM kiêm BA điều phối team agy qua Herdr: dev (gemini mới nhất, task khó dùng opus) chạy song song trên worktree riêng, tester, reviewer; mọi worker bypass quyền, lập plan ở plan mode để PM duyệt rồi mới làm; PM không polling mà chờ theo sự kiện kèm timeout, review độc lập và test full chạy nền; quy trình spec + plan → build → test với 2 gate duyệt, kèm battle review tuỳ chọn (defender bảo vệ plan, tester công kích, xem realtime qua pane live) trước gate plan.",
+      "description": "Claude làm PM kiêm BA điều phối team agy qua Herdr: dev chạy song song trên worktree riêng, model theo độ khó (dễ gemini flash, vừa gemini pro, khó opus lập plan rồi pro code), tester flash, reviewer pro; hết quota tự đổi account agy bằng hag, mọi account agy hết thì chuyển sang claude qua hcc; mọi worker bypass quyền, lập plan ở plan mode để PM duyệt rồi mới làm; PM không polling mà chờ theo sự kiện kèm timeout, review độc lập và test full chạy nền; quy trình spec + plan → build → test với 2 gate duyệt, kèm battle review tuỳ chọn (defender bảo vệ plan, tester công kích, xem realtime qua pane live) trước gate plan.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-herdr.git"
       },
-      "version": "8.0.1",
+      "version": "9.0.0",
       "category": "productivity",
       "skills": [
         "./"
