@@ -60,7 +60,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-tester.git"
       },
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "productivity",
       "skills": [
         "./skills/srs-checklist",
