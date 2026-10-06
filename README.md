@@ -8,6 +8,9 @@ Marketplace Claude Code `howls-skills` — bộ skill cá nhân của Howl. Repo
 | `howls-herdr` | [howls-skills/howls-herdr](https://scm.howlpendragon.io.vn/howls-skills/howls-herdr) | Claude làm PM kiêm BA điều phối team agy qua Herdr: spec + plan → build → test, 2 gate duyệt, battle review tuỳ chọn. |
 | `howls-tester` | [howls-skills/howls-tester](https://scm.howlpendragon.io.vn/howls-skills/howls-tester) | 4 skill kiểm thử web/API dùng chung nhiều dự án: checklist/test case từ SRS, chạy test, bằng chứng lỗi, báo cáo. |
 | `howls-teacher` | [howls-skills/howls-teacher](https://scm.howlpendragon.io.vn/howls-skills/howls-teacher) | 9 skill soạn giáo án, phiếu bài tập, đề kiểm tra, chấm bài Toán tiếng Việt; bộ 7 file mỗi buổi dạy Tin học; `.docx` có chữ ký giáo viên. |
+| `howls-pm` | [howls-skills/howls-pm](https://scm.howlpendragon.io.vn/howls-skills/howls-pm) | pm-hub (size S/M/L, plan, ledger run, điều phối pha, resume) + pm-study (bài học dự án); đầu ra `.howl/pm/`. |
+| `howls-ba` | [howls-skills/howls-ba](https://scm.howlpendragon.io.vn/howls-skills/howls-ba) | ba-spec (yêu cầu → spec ≤ 1 trang) + ba-test-cases (test case từ spec, audit độ phủ); đầu ra `.howl/ba/`. |
+| `howls-dev` | [howls-skills/howls-dev](https://scm.howlpendragon.io.vn/howls-skills/howls-dev) | 6 skill: dev-learn, dev-architecture (ADR), dev-tdd, dev-debug, dev-verify, dev-docs; mọi stack; đầu ra `.howl/dev/`. |
 
 ## Cài đặt
 
@@ -18,12 +21,18 @@ claude plugin install howls-claude-init@howls-skills
 claude plugin install howls-herdr@howls-skills
 claude plugin install howls-teacher@howls-skills
 claude plugin install howls-tester@howls-skills
+claude plugin install howls-pm@howls-skills
+claude plugin install howls-ba@howls-skills
+claude plugin install howls-dev@howls-skills
 
 # npx skills (mọi agent hỗ trợ Agent Skills) — trỏ thẳng repo plugin
 npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-claude-init.git -g -a claude-code
 npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-herdr.git -g -a claude-code
 npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-teacher.git -a claude-code
 npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-tester.git -a claude-code
+npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-pm.git -a claude-code
+npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-ba.git -a claude-code
+npx skills add https://scm.howlpendragon.io.vn/howls-skills/howls-dev.git -a claude-code
 ```
 
 Bộ teacher còn cần deps Python và chữ ký giáo viên (`install.sh`); howls-claude-init cần chạy `setup.mjs`; howls-herdr cần Herdr + agy; howls-tester cần Python 3 có openpyxl (+ Pillow) và Playwright MCP cho test web. Chi tiết xem README từng repo.

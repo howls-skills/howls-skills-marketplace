@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "howls-skills",
-  "description": "Skill cá nhân của Howl: bootstrap Claude Code, PM điều phối team agent qua Herdr, bộ skill kiểm thử phần mềm (checklist/test case từ SRS, chạy test web/API, báo cáo) và bộ skill soạn tài liệu dạy học Toán và Tin học tiếng Việt.",
+  "description": "Skill cá nhân của Howl: bootstrap Claude Code, PM điều phối team agent qua Herdr, bộ skill kiểm thử phần mềm (checklist/test case từ SRS, chạy test web/API, báo cáo) và bộ skill soạn tài liệu dạy học Toán và Tin học tiếng Việt, và bộ skill phát triển phần mềm PM/BA/Dev (howls-pm, howls-ba, howls-dev).",
   "owner": {
     "name": "Howl"
   },
@@ -67,6 +67,52 @@
         "./skills/run-checklist",
         "./skills/bug-screenshot",
         "./skills/test-report"
+      ]
+    },
+    {
+      "name": "howls-pm",
+      "description": "Bộ skill quản lý dự án cho Claude Code, dùng cho mọi tech stack: pm-hub nhận yêu cầu, ước lượng cỡ S/M/L, lập plan trong Plan mode làm cổng duyệt, điều phối các pha (howls-ba, howls-dev khi đã cài, có phương án dự phòng khi chưa cài), giao việc build cho subagent hoặc howls-herdr, giữ ledger run trong .howl/pm/ để tiếp tục khi bị gián đoạn; pm-study ghi nhận và nhắc lại bài học kinh nghiệm của dự án.",
+      "source": {
+        "source": "url",
+        "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-pm.git"
+      },
+      "version": "1.0.0",
+      "category": "development",
+      "skills": [
+        "./skills/pm-hub",
+        "./skills/pm-study"
+      ]
+    },
+    {
+      "name": "howls-ba",
+      "description": "Bộ skill phân tích nghiệp vụ (BA) dùng chung mọi dự án, mọi tech stack: biến yêu cầu thành spec ≤ 1 trang (entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface: endpoint / màn hình / CLI / event, acceptance criteria, câu hỏi mở) và sinh tài liệu test case từ spec kèm audit độ phủ; lưu dưới .howl/ba/.",
+      "source": {
+        "source": "url",
+        "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-ba.git"
+      },
+      "version": "1.0.0",
+      "category": "development",
+      "skills": [
+        "./skills/ba-spec",
+        "./skills/ba-test-cases"
+      ]
+    },
+    {
+      "name": "howls-dev",
+      "description": "Bộ skill lập trình viên dùng chung mọi dự án, mọi tech stack: lập bản đồ codebase đã xác minh, kiến trúc module + ADR, TDD red → green → refactor, chẩn đoán lỗi theo bằng chứng từng tầng, review + một lần lint/typecheck/build/test cuối run, tài liệu README/CHANGELOG/flow; đầu ra nằm dưới .howl/dev/.",
+      "source": {
+        "source": "url",
+        "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-dev.git"
+      },
+      "version": "1.0.0",
+      "category": "development",
+      "skills": [
+        "./skills/dev-learn",
+        "./skills/dev-architecture",
+        "./skills/dev-tdd",
+        "./skills/dev-debug",
+        "./skills/dev-verify",
+        "./skills/dev-docs"
       ]
     }
   ]
