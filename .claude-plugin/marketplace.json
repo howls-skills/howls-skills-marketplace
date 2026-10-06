@@ -21,7 +21,7 @@
     },
     {
       "name": "howls-herdr",
-      "description": "Claude làm PM kiêm BA điều phối team agy qua Herdr: dev chạy song song trên worktree riêng, model theo độ khó (dễ gemini flash, vừa gemini pro, khó opus lập plan rồi pro code), tester flash, reviewer pro; hết quota tự đổi account agy bằng hag, mọi account agy hết thì chuyển sang claude qua hcc; mọi worker bypass quyền, lập plan ở plan mode để PM duyệt rồi mới làm; PM không polling mà chờ theo sự kiện kèm timeout, review độc lập và test full chạy nền; quy trình spec + plan → build → test với 2 gate duyệt, kèm battle review tuỳ chọn (defender bảo vệ plan, tester công kích, xem realtime qua pane live) trước gate plan.",
+      "description": "Vai PM, kênh thực thi của pm-orchestrate qua Herdr — mở pane + worktree cho từng vai (`dev-k`, `reviewer`, `tester-k` blackbox theo module, `devops`), giao brief, duyệt plan worker, chờ theo sự kiện không polling, chuyển batch bug/fix giữa tester và dev; dev xong task thì chờ batch. Worker chạy agy bypass quyền với Gemini mới nhất theo số version trong `agy models` (dễ flash, vừa pro, khó opus plan rồi pro code; hết quota xoay account hag, rồi claude qua hcc). Dùng khi người dùng muốn Claude làm PM điều phối team agent qua Herdr, hoặc khi pm-orchestrate giao build + test + vòng batch của run M",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-herdr.git"
@@ -55,71 +55,87 @@
     },
     {
       "name": "howls-tester",
-      "description": "Bộ skill kiểm thử dùng chung nhiều dự án (web và/hoặc API): viết checklist/test case .xlsx từ SRS hoặc OpenAPI/Postman, chạy checklist bằng Playwright hoặc HTTP và ghi Pass/Fail/N/A, chụp ảnh lỗi khoanh đỏ hoặc lưu request/response lỗi API, sinh báo cáo kiểm thử Markdown; cấu hình theo dự án qua .howls-tester.json.",
+      "description": "Bộ skill vai Tester (blackbox) dùng chung nhiều dự án, ứng dụng web và/hoặc API, mọi tech stack: viết checklist / test case Excel từ SRS hoặc đặc tả API theo mức happy / normal / carefully và audit độ phủ, chạy test (web bằng Playwright, API bằng HTTP) ghi kết quả ngay từng case, gom batch bug và retest theo batch fix của dev, lưu bằng chứng lỗi (ảnh khoanh đỏ, request + response), báo cáo kết quả kiểm thử + kết luận nghiệm thu; cấu hình từng dự án qua .howls-tester.json.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-tester.git"
       },
-      "version": "1.1.0",
+      "version": "2.0.0",
       "category": "productivity",
       "skills": [
-        "./skills/srs-checklist",
-        "./skills/run-checklist",
-        "./skills/bug-screenshot",
-        "./skills/test-report"
+        "./skills/tester-evidence",
+        "./skills/tester-report",
+        "./skills/tester-run",
+        "./skills/tester-testcase"
       ]
     },
     {
       "name": "howls-pm",
-      "description": "Bộ skill quản lý dự án cho Claude Code, dùng cho mọi tech stack: pm-hub nhận yêu cầu, ước lượng cỡ S/M/L, lập plan trong Plan mode làm cổng duyệt, điều phối các pha (howls-ba, howls-dev khi đã cài, có phương án dự phòng khi chưa cài), giao việc build cho subagent hoặc howls-herdr, giữ ledger run trong .howl/pm/ để tiếp tục khi bị gián đoạn; pm-study ghi nhận và nhắc lại bài học kinh nghiệm của dự án.",
+      "description": "Bộ skill vai PM cho Claude Code, dùng cho mọi tech stack: pm-orchestrate lập kế hoạch, chia task, chạy 2 gate (SRS + design + task plan; nghiệm thu), điều phối BA, Dev, Tester, DevOps song song và chuyển batch bug/fix giữa các vai, giữ ledger run trong .howl/pm/; pm-case-study ghi nhận và nhắc lại bài học; pm-evolve điều phối skill dự án cho từng vai (override / custom) và kiểm tra sau khi nâng cấp core.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-pm.git"
       },
-      "version": "1.1.0",
+      "version": "2.0.0",
       "category": "development",
       "skills": [
-        "./skills/pm-hub",
-        "./skills/pm-study"
+        "./skills/pm-case-study",
+        "./skills/pm-evolve",
+        "./skills/pm-orchestrate"
       ]
     },
     {
       "name": "howls-ba",
-      "description": "Bộ skill phân tích nghiệp vụ (BA) dùng chung mọi dự án, mọi tech stack: biến yêu cầu thành spec ≤ 1 trang (entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface: endpoint / màn hình / CLI / event, acceptance criteria, câu hỏi mở) và sinh tài liệu test case từ spec kèm audit độ phủ; lưu dưới .howl/ba/.",
+      "description": "Bộ skill vai BA dùng chung mọi dự án, mọi tech stack: ba-srs đọc hiểu hoặc viết SRS ≤ 1 trang (entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, acceptance, câu hỏi mở); ba-design viết tài liệu thiết kế (bố cục module, phân tầng, data model, API + mã lỗi, kiểm tra sau deploy) + ADR; lưu dưới .howl/ba/.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-ba.git"
       },
-      "version": "1.0.0",
+      "version": "2.0.0",
       "category": "development",
       "skills": [
-        "./skills/ba-spec",
-        "./skills/ba-test-cases"
+        "./skills/ba-design",
+        "./skills/ba-srs"
       ]
     },
     {
       "name": "howls-dev",
-      "description": "Bộ skill lập trình viên dùng chung mọi dự án, mọi tech stack: lập bản đồ codebase đã xác minh, kiến trúc module + ADR, TDD red → green → refactor, chẩn đoán lỗi theo bằng chứng từng tầng, review + một lần lint/typecheck/build/test cuối run, tài liệu README/CHANGELOG/flow; đầu ra nằm dưới .howl/dev/.",
+      "description": "Bộ skill vai Dev dùng chung mọi dự án, mọi tech stack: bản đồ codebase đã xác minh, làm task theo plan + TDD + unit test C1 ≥ 90%, sửa bug theo batch từ tester kèm test hồi quy, review chéo + lint/typecheck/build/unit/coverage, tài liệu README/CHANGELOG/flow; đầu ra dưới .howl/dev/.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-dev.git"
       },
+      "version": "2.0.0",
+      "category": "development",
+      "skills": [
+        "./skills/dev-bugfix",
+        "./skills/dev-codemap",
+        "./skills/dev-docs",
+        "./skills/dev-implement",
+        "./skills/dev-review"
+      ]
+    },
+    {
+      "name": "howls-devops",
+      "description": "Bộ skill DevOps cho Claude Code, dùng cho mọi tech stack và mọi hệ CI: devops-pipeline dựng/kiểm tra CI/CD với gate lint/typecheck/build/unit test + độ phủ C1; devops-deploy deploy môi trường test sau merge, deploy prod và rollback chỉ khi người dùng xác nhận; devops-release chốt CHANGELOG [Unreleased], đánh version theo semver, tag, viết release notes; devops-monitor health check sau deploy, đọc log lỗi, báo sự cố về PM. Secret chỉ qua biến môi trường; kết quả ghi trong .howl/devops/.",
+      "source": {
+        "source": "url",
+        "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-devops.git"
+      },
       "version": "1.0.0",
       "category": "development",
       "skills": [
-        "./skills/dev-learn",
-        "./skills/dev-architecture",
-        "./skills/dev-tdd",
-        "./skills/dev-debug",
-        "./skills/dev-verify",
-        "./skills/dev-docs"
+        "./skills/devops-deploy",
+        "./skills/devops-monitor",
+        "./skills/devops-pipeline",
+        "./skills/devops-release"
       ]
     },
     {
       "name": "howls-team",
-      "description": "Bộ skill team phát triển phần mềm: cài một lần được cả howls-pm (quản lý run), howls-ba (spec, test case), howls-dev (learn, kiến trúc, TDD, debug, verify, docs), howls-tester (checklist, chạy test, báo cáo) và howls-herdr (chạy build bằng team agent qua Herdr).",
+      "description": "Bộ skill team phát triển phần mềm 5 vai, cài một lần được cả: howls-pm (PM điều phối, case study, tự nâng cấp skill dự án), howls-ba (SRS, thiết kế, kiến trúc), howls-dev (code + unit test C1 ≥ 90%, review, fix bug), howls-tester (test blackbox 3 mức, batch bug, báo cáo), howls-devops (CI/CD, deploy, release, monitor) và howls-herdr (PM chạy team song song qua Herdr).",
       "source": "./plugins/howls-team",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "category": "development"
     }
   ]
