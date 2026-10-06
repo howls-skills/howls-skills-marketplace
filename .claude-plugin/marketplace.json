@@ -76,7 +76,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-pm.git"
       },
-      "version": "2.0.0",
+      "version": "2.1.0",
       "category": "development",
       "skills": [
         "./skills/pm-case-study",
@@ -105,7 +105,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-dev.git"
       },
-      "version": "2.0.0",
+      "version": "2.1.0",
       "category": "development",
       "skills": [
         "./skills/dev-bugfix",
