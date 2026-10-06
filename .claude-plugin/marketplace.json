@@ -26,7 +26,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-herdr.git"
       },
-      "version": "9.1.0",
+      "version": "10.0.0",
       "category": "productivity",
       "skills": [
         "./"
@@ -76,7 +76,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-pm.git"
       },
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "development",
       "skills": [
         "./skills/pm-hub",
@@ -117,9 +117,9 @@
     },
     {
       "name": "howls-team",
-      "description": "Bộ skill team phát triển phần mềm: cài một lần được cả howls-pm (quản lý run), howls-ba (spec, test case), howls-dev (learn, kiến trúc, TDD, debug, verify, docs) và howls-tester (checklist, chạy test, báo cáo).",
+      "description": "Bộ skill team phát triển phần mềm: cài một lần được cả howls-pm (quản lý run), howls-ba (spec, test case), howls-dev (learn, kiến trúc, TDD, debug, verify, docs), howls-tester (checklist, chạy test, báo cáo) và howls-herdr (chạy build bằng team agent qua Herdr).",
       "source": "./plugins/howls-team",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "development"
     }
   ]

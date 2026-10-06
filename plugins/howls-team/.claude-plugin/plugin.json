@@ -1,7 +1,15 @@
 {
   "name": "howls-team",
-  "version": "1.0.0",
-  "description": "Bộ skill team phát triển phần mềm: cài một lần được cả howls-pm (quản lý run), howls-ba (spec, test case), howls-dev (learn, kiến trúc, TDD, debug, verify, docs) và howls-tester (checklist, chạy test, báo cáo).",
-  "author": { "name": "Howl" },
-  "dependencies": ["howls-pm", "howls-ba", "howls-dev", "howls-tester"]
+  "version": "1.1.0",
+  "description": "Bộ skill team phát triển phần mềm: cài một lần được cả howls-pm (quản lý run), howls-ba (spec, test case), howls-dev (learn, kiến trúc, TDD, debug, verify, docs), howls-tester (checklist, chạy test, báo cáo) và howls-herdr (chạy build bằng team agent qua Herdr).",
+  "author": {
+    "name": "Howl"
+  },
+  "dependencies": [
+    "howls-pm",
+    "howls-ba",
+    "howls-dev",
+    "howls-tester",
+    "howls-herdr"
+  ]
 }
