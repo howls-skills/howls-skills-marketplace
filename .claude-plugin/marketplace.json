@@ -116,9 +116,9 @@
       ]
     },
     {
-      "name": "howls-agile",
-      "description": "Bộ skill phát triển phần mềm agile: cài một lần được cả howls-pm (quản lý run), howls-ba (spec, test case), howls-dev (learn, kiến trúc, TDD, debug, verify, docs) và howls-tester (checklist, chạy test, báo cáo).",
-      "source": "./plugins/howls-agile",
+      "name": "howls-team",
+      "description": "Bộ skill team phát triển phần mềm: cài một lần được cả howls-pm (quản lý run), howls-ba (spec, test case), howls-dev (learn, kiến trúc, TDD, debug, verify, docs) và howls-tester (checklist, chạy test, báo cáo).",
+      "source": "./plugins/howls-team",
       "version": "1.0.0",
       "category": "development"
     }

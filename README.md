@@ -11,7 +11,7 @@ Marketplace Claude Code `howls-skills` — bộ skill cá nhân của Howl. Repo
 | `howls-pm` | [howls-skills/howls-pm](https://scm.howlpendragon.io.vn/howls-skills/howls-pm) | pm-hub (size S/M/L, plan, ledger run, điều phối pha, resume) + pm-study (bài học dự án); đầu ra `.howl/pm/`. |
 | `howls-ba` | [howls-skills/howls-ba](https://scm.howlpendragon.io.vn/howls-skills/howls-ba) | ba-spec (yêu cầu → spec ≤ 1 trang) + ba-test-cases (test case từ spec, audit độ phủ); đầu ra `.howl/ba/`. |
 | `howls-dev` | [howls-skills/howls-dev](https://scm.howlpendragon.io.vn/howls-skills/howls-dev) | 6 skill: dev-learn, dev-architecture (ADR), dev-tdd, dev-debug, dev-verify, dev-docs; mọi stack; đầu ra `.howl/dev/`. |
-| `howls-agile` | [plugins/howls-agile](plugins/howls-agile) | Bộ gộp, không có skill riêng: cài một lệnh được cả howls-pm, howls-ba, howls-dev, howls-tester (qua `dependencies`). Vẫn cài lẻ từng plugin được. |
+| `howls-team` | [plugins/howls-team](plugins/howls-team) | Bộ gộp, không có skill riêng: cài một lệnh được cả howls-pm, howls-ba, howls-dev, howls-tester (qua `dependencies`). Vẫn cài lẻ từng plugin được. |
 
 ## Cài đặt
 
@@ -22,7 +22,7 @@ claude plugin install howls-claude-init@howls-skills
 claude plugin install howls-herdr@howls-skills
 claude plugin install howls-teacher@howls-skills
 claude plugin install howls-tester@howls-skills
-claude plugin install howls-agile@howls-skills   # = howls-pm + howls-ba + howls-dev + howls-tester
+claude plugin install howls-team@howls-skills   # = howls-pm + howls-ba + howls-dev + howls-tester
 claude plugin install howls-pm@howls-skills
 claude plugin install howls-ba@howls-skills
 claude plugin install howls-dev@howls-skills

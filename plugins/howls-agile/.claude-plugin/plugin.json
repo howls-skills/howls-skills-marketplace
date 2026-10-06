@@ -1,7 +1,0 @@
-{
-  "name": "howls-agile",
-  "version": "1.0.0",
-  "description": "Bộ skill phát triển phần mềm agile: cài một lần được cả howls-pm (quản lý run), howls-ba (spec, test case), howls-dev (learn, kiến trúc, TDD, debug, verify, docs) và howls-tester (checklist, chạy test, báo cáo).",
-  "author": { "name": "Howl" },
-  "dependencies": ["howls-pm", "howls-ba", "howls-dev", "howls-tester"]
-}
