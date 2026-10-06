@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "howls-skills",
-  "description": "Skill cá nhân của Howl: bootstrap Claude Code, PM điều phối team agent qua Herdr và bộ skill soạn tài liệu dạy học Toán và Tin học tiếng Việt.",
+  "description": "Skill cá nhân của Howl: bootstrap Claude Code, PM điều phối team agent qua Herdr, bộ skill kiểm thử phần mềm (checklist/test case từ SRS, chạy test web/API, báo cáo) và bộ skill soạn tài liệu dạy học Toán và Tin học tiếng Việt.",
   "owner": {
     "name": "Howl"
   },
@@ -51,6 +51,22 @@
         "./skills/math-lesson-plan",
         "./skills/math-solver-grader",
         "./skills/it-lesson-plan"
+      ]
+    },
+    {
+      "name": "howls-tester",
+      "description": "Bộ skill kiểm thử dùng chung nhiều dự án (web và/hoặc API): viết checklist/test case .xlsx từ SRS hoặc OpenAPI/Postman, chạy checklist bằng Playwright hoặc HTTP và ghi Pass/Fail/N/A, chụp ảnh lỗi khoanh đỏ hoặc lưu request/response lỗi API, sinh báo cáo kiểm thử Markdown; cấu hình theo dự án qua .howls-tester.json.",
+      "source": {
+        "source": "url",
+        "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-tester.git"
+      },
+      "version": "1.0.0",
+      "category": "productivity",
+      "skills": [
+        "./skills/srs-checklist",
+        "./skills/run-checklist",
+        "./skills/bug-screenshot",
+        "./skills/test-report"
       ]
     }
   ]
