@@ -26,7 +26,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-herdr.git"
       },
-      "version": "10.0.0",
+      "version": "11.0.0",
       "category": "productivity",
       "skills": [
         "./"
@@ -55,12 +55,12 @@
     },
     {
       "name": "howls-tester",
-      "description": "Bộ skill vai Tester (blackbox) dùng chung nhiều dự án, ứng dụng web và/hoặc API, mọi tech stack: viết checklist / test case Excel từ SRS hoặc đặc tả API theo mức happy / normal / carefully và audit độ phủ, chạy test (web bằng Playwright, API bằng HTTP) ghi kết quả ngay từng case, gom batch bug và retest theo batch fix của dev, lưu bằng chứng lỗi (ảnh khoanh đỏ, request + response), báo cáo kết quả kiểm thử + kết luận nghiệm thu; cấu hình từng dự án qua .howls-tester.json.",
+      "description": "Bộ skill vai Tester (blackbox) dùng chung nhiều dự án, ứng dụng web và/hoặc API, mọi tech stack: viết checklist / test case Excel từ SRS hoặc đặc tả API theo mức happy / normal / carefully và audit độ phủ, chạy test (web bằng Playwright trên profile trống, tự đăng nhập bằng tài khoản test trong .howl/tester/.env, API bằng HTTP) ghi kết quả ngay từng case, gom batch bug và retest theo batch fix của dev, lưu bằng chứng lỗi (ảnh khoanh đỏ, request + response), báo cáo kết quả kiểm thử + kết luận nghiệm thu; cấu hình từng dự án qua .howls-tester.json.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-tester.git"
       },
-      "version": "2.0.0",
+      "version": "3.0.0",
       "category": "productivity",
       "skills": [
         "./skills/tester-evidence",
@@ -71,14 +71,15 @@
     },
     {
       "name": "howls-pm",
-      "description": "Bộ skill vai PM cho Claude Code, dùng cho mọi tech stack: pm-orchestrate lập kế hoạch, chia task, chạy 2 gate (SRS + design + task plan; nghiệm thu), điều phối BA, Dev, Tester, DevOps song song và chuyển batch bug/fix giữa các vai, giữ ledger run trong .howl/pm/; pm-case-study ghi nhận và nhắc lại bài học; pm-evolve điều phối skill dự án cho từng vai (override / custom) và kiểm tra sau khi nâng cấp core.",
+      "description": "Bộ skill vai PM cho Claude Code, dùng cho mọi tech stack: pm-orchestrate lập kế hoạch, chia task, chạy 2 gate (SRS + design + task plan; nghiệm thu), điều phối BA, Dev, Tester, DevOps song song và chuyển batch bug/fix giữa các vai, giữ ledger run trong .howl/pm/; pm-case-study ghi nhận và nhắc lại bài học; pm-evolve điều phối skill dự án cho từng vai (override / custom) và kiểm tra sau khi nâng cấp core; pm-bug-sync xuất danh sách bug ra xlsx và cập nhật trạng thái bug có nguồn Jira, chỉ khi người dùng yêu cầu.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-pm.git"
       },
-      "version": "2.1.0",
+      "version": "2.2.0",
       "category": "development",
       "skills": [
+        "./skills/pm-bug-sync",
         "./skills/pm-case-study",
         "./skills/pm-evolve",
         "./skills/pm-orchestrate"
@@ -135,7 +136,7 @@
       "name": "howls-team",
       "description": "Bộ skill team phát triển phần mềm 5 vai, cài một lần được cả: howls-pm (PM điều phối, case study, tự nâng cấp skill dự án), howls-ba (SRS, thiết kế, kiến trúc), howls-dev (code + unit test C1 ≥ 90%, review, fix bug), howls-tester (test blackbox 3 mức, batch bug, báo cáo), howls-devops (CI/CD, deploy, release, monitor) và howls-herdr (PM chạy team song song qua Herdr).",
       "source": "./plugins/howls-team",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "category": "development"
     }
   ]
