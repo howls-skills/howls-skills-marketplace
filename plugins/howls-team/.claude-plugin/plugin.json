@@ -1,6 +1,6 @@
 {
   "name": "howls-team",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Bộ skill team phát triển phần mềm 5 vai, cài một lần được cả: howls-pm (PM điều phối, case study, tự nâng cấp skill dự án), howls-ba (SRS, thiết kế, kiến trúc), howls-dev (code + unit test C1 ≥ 90%, review, fix bug), howls-tester (test blackbox 3 mức, batch bug, báo cáo), howls-devops (CI/CD, deploy, release, monitor) và howls-herdr (PM chạy team song song qua Herdr).",
   "author": {
     "name": "Howl"

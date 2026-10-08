@@ -21,12 +21,12 @@
     },
     {
       "name": "howls-herdr",
-      "description": "Vai PM, kênh thực thi của pm-orchestrate qua Herdr — mở pane + worktree cho từng vai (`dev-k`, `reviewer`, `tester-k` blackbox theo module, `devops`), giao brief, duyệt plan worker, chờ theo sự kiện không polling, chuyển batch bug/fix giữa tester và dev; dev xong task thì chờ batch. Worker chạy agy bypass quyền với Gemini mới nhất theo số version trong `agy models` (dễ flash, vừa pro, khó opus plan rồi pro code; hết quota xoay account hag, rồi claude qua hcc). Dùng khi người dùng muốn Claude làm PM điều phối team agent qua Herdr, hoặc khi pm-orchestrate giao build + test + vòng batch của run M",
+      "description": "PM điều phối team agy qua Herdr, kênh thực thi bằng pane cho pm-orchestrate: vai và workflow lấy từ howls-team; PM mở pane khi một bước cần vai (ba, dev-k, tester-k, devops), đóng ngay khi vai xong, nhãn pane `<role> - <model> - <account>`; gọi thẳng dev → tuỳ chọn mời tester viết test case từ SRS song song và test blackbox sau khi dev xong. Worker chạy agy bypass quyền với Gemini mới nhất (khó: opus plan rồi pro code), chờ theo sự kiện không polling, hết quota xoay account hag rồi claude qua hcc.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-herdr.git"
       },
-      "version": "11.0.0",
+      "version": "12.0.0",
       "category": "productivity",
       "skills": [
         "./"
@@ -76,7 +76,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-pm.git"
       },
-      "version": "2.2.0",
+      "version": "2.3.0",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",
@@ -136,7 +136,7 @@
       "name": "howls-team",
       "description": "Bộ skill team phát triển phần mềm 5 vai, cài một lần được cả: howls-pm (PM điều phối, case study, tự nâng cấp skill dự án), howls-ba (SRS, thiết kế, kiến trúc), howls-dev (code + unit test C1 ≥ 90%, review, fix bug), howls-tester (test blackbox 3 mức, batch bug, báo cáo), howls-devops (CI/CD, deploy, release, monitor) và howls-herdr (PM chạy team song song qua Herdr).",
       "source": "./plugins/howls-team",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "category": "development"
     }
   ]
