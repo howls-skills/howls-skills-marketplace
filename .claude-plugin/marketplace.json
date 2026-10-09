@@ -76,7 +76,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-pm.git"
       },
-      "version": "2.5.0",
+      "version": "3.0.0",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",
