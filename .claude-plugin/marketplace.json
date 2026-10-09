@@ -71,32 +71,34 @@
     },
     {
       "name": "howls-pm",
-      "description": "Bộ skill vai PM cho Claude Code, dùng cho mọi tech stack: pm-orchestrate lập kế hoạch, chia task, chạy 2 gate (SRS + design + task plan; nghiệm thu), điều phối BA, Dev, Tester, DevOps song song và chuyển batch bug/fix giữa các vai, giữ ledger run trong .howl/pm/; pm-case-study ghi nhận và nhắc lại bài học; pm-evolve điều phối skill dự án cho từng vai (override / custom) kiểm tra sau khi nâng cấp core, export/import skill dự án giữa các dự án; pm-bug-sync xuất danh sách bug ra xlsx và cập nhật trạng thái bug có nguồn Jira, chỉ khi người dùng yêu cầu.",
+      "description": "Bộ skill vai PM cho Claude Code, dùng cho mọi tech stack: pm-orchestrate lập kế hoạch, chia task, chạy 2 gate (SRS + design + task plan; nghiệm thu), điều phối BA, Dev, Tester, DevOps song song và chuyển batch bug/fix giữa các vai, giữ ledger run trong .howl/pm/; pm-init cài block quản lý howl:context vào AGENTS.md (CLAUDE.md chỉ @import AGENTS.md) và khung .howl/; pm-case-study ghi nhận và nhắc lại bài học; pm-evolve điều phối skill dự án cho từng vai (override / custom) kiểm tra sau khi nâng cấp core, export/import skill dự án giữa các dự án; pm-bug-sync xuất danh sách bug ra xlsx và cập nhật trạng thái bug có nguồn Jira, chỉ khi người dùng yêu cầu.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-pm.git"
       },
-      "version": "2.4.0",
+      "version": "2.5.0",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",
         "./skills/pm-case-study",
         "./skills/pm-evolve",
+        "./skills/pm-init",
         "./skills/pm-orchestrate"
       ]
     },
     {
       "name": "howls-ba",
-      "description": "Bộ skill vai BA dùng chung mọi dự án, mọi tech stack: ba-srs đọc hiểu hoặc viết SRS ≤ 1 trang (entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, acceptance, câu hỏi mở); ba-design viết tài liệu thiết kế (bố cục module, phân tầng, data model, API + mã lỗi, kiểm tra sau deploy) + ADR; lưu dưới .howl/ba/.",
+      "description": "Bộ skill vai BA dùng chung mọi dự án, mọi tech stack: ba-srs đọc hiểu hoặc viết SRS ≤ 1 trang (entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, acceptance, câu hỏi mở); ba-design viết tài liệu thiết kế (bố cục module, phân tầng, data model, API + mã lỗi, kiểm tra sau deploy) + ADR, lưu dưới .howl/ba/; ba-ui là nơi duy nhất viết DESIGN.md ở gốc repo (nguồn sự thật UI) — bắt đầu rỗng, lớn dần theo từng màn hình.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-ba.git"
       },
-      "version": "2.0.0",
+      "version": "2.1.0",
       "category": "development",
       "skills": [
         "./skills/ba-design",
-        "./skills/ba-srs"
+        "./skills/ba-srs",
+        "./skills/ba-ui"
       ]
     },
     {
@@ -106,7 +108,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-dev.git"
       },
-      "version": "2.1.0",
+      "version": "2.2.0",
       "category": "development",
       "skills": [
         "./skills/dev-bugfix",
@@ -136,7 +138,7 @@
       "name": "howls-team",
       "description": "Bộ skill team phát triển phần mềm 5 vai, cài một lần được cả: howls-pm (PM điều phối, case study, tự nâng cấp skill dự án), howls-ba (SRS, thiết kế, kiến trúc), howls-dev (code + unit test C1 ≥ 90%, review, fix bug), howls-tester (test blackbox 3 mức, batch bug, báo cáo), howls-devops (CI/CD, deploy, release, monitor) và howls-herdr (PM chạy team song song qua Herdr).",
       "source": "./plugins/howls-team",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "category": "development"
     }
   ]
