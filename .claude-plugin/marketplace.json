@@ -71,12 +71,12 @@
     },
     {
       "name": "howls-pm",
-      "description": "Bộ skill vai PM cho Claude Code, dùng cho mọi tech stack: pm-orchestrate lập kế hoạch, chia task, chạy 2 gate (SRS + design + task plan; nghiệm thu), điều phối BA, Dev, Tester, DevOps song song và chuyển batch bug/fix giữa các vai, giữ ledger run trong .howl/pm/; pm-case-study ghi nhận và nhắc lại bài học; pm-evolve điều phối skill dự án cho từng vai (override / custom) và kiểm tra sau khi nâng cấp core; pm-bug-sync xuất danh sách bug ra xlsx và cập nhật trạng thái bug có nguồn Jira, chỉ khi người dùng yêu cầu.",
+      "description": "Bộ skill vai PM cho Claude Code, dùng cho mọi tech stack: pm-orchestrate lập kế hoạch, chia task, chạy 2 gate (SRS + design + task plan; nghiệm thu), điều phối BA, Dev, Tester, DevOps song song và chuyển batch bug/fix giữa các vai, giữ ledger run trong .howl/pm/; pm-case-study ghi nhận và nhắc lại bài học; pm-evolve điều phối skill dự án cho từng vai (override / custom) kiểm tra sau khi nâng cấp core, export/import skill dự án giữa các dự án; pm-bug-sync xuất danh sách bug ra xlsx và cập nhật trạng thái bug có nguồn Jira, chỉ khi người dùng yêu cầu.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-pm.git"
       },
-      "version": "2.3.0",
+      "version": "2.4.0",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",
