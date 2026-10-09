@@ -76,7 +76,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-pm.git"
       },
-      "version": "3.0.0",
+      "version": "3.1.0",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",
@@ -88,12 +88,12 @@
     },
     {
       "name": "howls-ba",
-      "description": "Bộ skill vai BA dùng chung mọi dự án, mọi tech stack: ba-srs đọc hiểu hoặc viết SRS ≤ 1 trang (entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, acceptance, câu hỏi mở); ba-design viết tài liệu thiết kế (bố cục module, phân tầng, data model, API + mã lỗi, kiểm tra sau deploy) + ADR, lưu dưới .howl/ba/; ba-ui là nơi duy nhất viết DESIGN.md ở gốc repo (nguồn sự thật UI) — bắt đầu rỗng, lớn dần theo từng màn hình.",
+      "description": "Bộ skill vai BA dùng chung mọi dự án, mọi tech stack: ba-srs đọc hiểu hoặc viết SRS ≤ 1 trang (entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, acceptance, câu hỏi mở); ba-design viết tài liệu thiết kế (bố cục module, phân tầng, data model, API + mã lỗi, kiểm tra sau deploy) + ADR, lưu dưới .howl/ba/; ba-ui là nơi duy nhất viết .howl/ba/DESIGN.md (nguồn sự thật UI) — bắt đầu rỗng, lớn dần theo từng màn hình.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-ba.git"
       },
-      "version": "2.1.0",
+      "version": "3.0.0",
       "category": "development",
       "skills": [
         "./skills/ba-design",
@@ -108,7 +108,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-dev.git"
       },
-      "version": "2.2.0",
+      "version": "3.0.0",
       "category": "development",
       "skills": [
         "./skills/dev-bugfix",
