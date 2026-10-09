@@ -108,7 +108,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-dev.git"
       },
-      "version": "3.0.0",
+      "version": "3.0.1",
       "category": "development",
       "skills": [
         "./skills/dev-bugfix",
