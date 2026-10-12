@@ -21,12 +21,12 @@
     },
     {
       "name": "howls-herdr",
-      "description": "PM điều phối team agy qua Herdr, kênh thực thi bằng pane cho pm-orchestrate: vai và workflow lấy từ howls-team; PM mở pane khi một bước cần vai (ba, dev-k, tester-k, devops), đóng ngay khi vai xong, nhãn pane `<role> - <model> - <account>`; gọi thẳng dev → tuỳ chọn mời tester viết test case từ SRS song song và test blackbox sau khi dev xong. Worker chạy agy bypass quyền với Gemini mới nhất (khó: opus plan rồi pro code), chờ theo sự kiện không polling, hết quota xoay account hag rồi claude qua hcc.",
+      "description": "PM điều phối team agy qua Herdr, kênh thực thi bằng pane cho pm-orchestrate: vai và workflow lấy từ howls-team; PM mở pane khi một bước cần vai (ba, dev-k, tester-k, devops), giữ pane ấm tái dùng cho việc sau của cùng vai, nhãn pane `<role> - <model> - <account>`; gọi thẳng dev → tuỳ chọn mời tester viết test case từ SRS song song và test blackbox sau khi dev xong. Worker chạy agy bypass quyền với Gemini mới nhất (khó: opus plan rồi pro code), chờ theo sự kiện không polling, hết quota xoay account hag rồi claude qua hcc.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-herdr.git"
       },
-      "version": "12.0.1",
+      "version": "12.1.0",
       "category": "productivity",
       "skills": [
         "./"
