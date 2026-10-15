@@ -12,7 +12,7 @@ Marketplace Claude Code `howls-skills` — bộ skill cá nhân của Howl. Repo
 | `howls-ba` | [howls-skills/howls-ba](https://scm.howlpendragon.io.vn/howls-skills/howls-ba) | Vai BA: `ba-srs` (đọc hiểu/viết SRS), `ba-design` (thiết kế, kiến trúc, ADR); đầu ra `.howl/ba/`. |
 | `howls-dev` | [howls-skills/howls-dev](https://scm.howlpendragon.io.vn/howls-skills/howls-dev) | Vai Dev: `dev-codemap`, `dev-implement` (plan task, code, unit test C1 ≥ 90%), `dev-review`, `dev-bugfix` (fix theo batch), `dev-docs`; đầu ra `.howl/dev/`. |
 | `howls-devops` | [howls-skills/howls-devops](https://scm.howlpendragon.io.vn/howls-skills/howls-devops) | Vai DevOps: `devops-pipeline` (CI/CD), `devops-deploy`, `devops-release`, `devops-monitor`; đầu ra `.howl/devops/`. |
-| `howls-team` | [plugins/howls-team](plugins/howls-team) | Bộ gộp 5 vai, không có skill riêng: cài một lệnh được cả howls-pm, howls-ba, howls-dev, howls-tester, howls-devops, howls-herdr (qua `dependencies`). Vẫn cài lẻ từng plugin được. |
+| `howls-team` | [plugins/howls-team](plugins/howls-team) | Bộ gộp 5 vai, không có skill riêng, có lệnh `/pm <yêu cầu>` (= `pm-orchestrate`): cài một lệnh được cả howls-pm, howls-ba, howls-dev, howls-tester, howls-devops, howls-herdr (qua `dependencies`). Vẫn cài lẻ từng plugin được. |
 
 ## Cài đặt
 
