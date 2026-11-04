@@ -39,7 +39,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-teacher.git"
       },
-      "version": "4.1.0",
+      "version": "5.0.0",
       "category": "education",
       "skills": [
         "./skills/howls-core",
