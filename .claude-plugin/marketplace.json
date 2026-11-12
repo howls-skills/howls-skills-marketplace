@@ -39,7 +39,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-orca.git"
       },
-      "version": "0.2.0",
+      "version": "0.3.0",
       "category": "productivity",
       "skills": [
         "./"
