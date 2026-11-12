@@ -21,12 +21,12 @@
     },
     {
       "name": "howls-herdr",
-      "description": "PM điều phối team qua Herdr, kênh thực thi bằng pane cho pm-orchestrate: pane gốc và worker chạy claude, codex hoặc agy; provider theo vai + fallback agy > codex > claude ở .howl/herdr.yaml, xoay account bằng hag/hcx/hcc; skill howls-team cài bằng npx skills được mọi provider tự nạp; pane giữ ấm theo vai, plan gate theo tier, chờ theo sự kiện không polling.",
+      "description": "PM điều phối team qua Herdr, kênh thực thi bằng pane cho pm-orchestrate: pane gốc và worker chạy claude, codex hoặc agy; mọi vai dùng chung thứ tự provider agy > codex > claude ở .howl/herdr.yaml (chỉ đổi khi mọi account hết quota), xoay account bằng hag/hcx/hcc; skill howls-team cài bằng npx skills được mọi provider tự nạp; pane giữ ấm theo vai, plan gate theo tier, chờ theo sự kiện không polling.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-herdr.git"
       },
-      "version": "14.0.1",
+      "version": "15.0.0",
       "category": "productivity",
       "skills": [
         "./"
@@ -34,12 +34,12 @@
     },
     {
       "name": "howls-orca",
-      "description": "PM điều phối team qua Orca (stablyai/orca), kênh thực thi bằng terminal Orca cho pm-orchestrate, song song với howls-herdr: worktree ở .howl/.wt/, provider theo vai ở .howl/orca.yaml, xoay account bằng hag/hcx/hcc. Thử nghiệm, chỉ dùng khi user yêu cầu.",
+      "description": "PM điều phối team qua Orca (stablyai/orca), kênh thực thi bằng terminal Orca cho pm-orchestrate, song song với howls-herdr: worktree ở .howl/.wt/, thứ tự provider agy > codex > claude ở .howl/orca.yaml, xoay account bằng hag/hcx/hcc. Thử nghiệm; chọn ở câu hỏi executor của pm-orchestrate.",
       "source": {
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-orca.git"
       },
-      "version": "0.1.0",
+      "version": "0.2.0",
       "category": "productivity",
       "skills": [
         "./"
@@ -89,7 +89,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-pm.git"
       },
-      "version": "4.1.0",
+      "version": "5.0.0",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",
