@@ -33,6 +33,19 @@
       ]
     },
     {
+      "name": "howls-orca",
+      "description": "PM điều phối team qua Orca (stablyai/orca), kênh thực thi bằng terminal Orca cho pm-orchestrate, song song với howls-herdr: worktree ở .howl/.wt/, provider theo vai ở .howl/orca.yaml, xoay account bằng hag/hcx/hcc. Thử nghiệm, chỉ dùng khi user yêu cầu.",
+      "source": {
+        "source": "url",
+        "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-orca.git"
+      },
+      "version": "0.1.0",
+      "category": "productivity",
+      "skills": [
+        "./"
+      ]
+    },
+    {
       "name": "howls-teacher",
       "description": "Soạn tài liệu dạy học Toán tiếng Việt: giáo án chuyên đề, phiếu bài tập, đề kiểm tra, giải & chấm bài; bộ 7 file tài liệu mỗi buổi dạy Tin học (giáo án, slide, sản phẩm mẫu, đề luyện + đáp án, phiếu + đáp án); đặt/đổi chữ ký giáo viên bằng chat (howls-signature).",
       "source": {
@@ -76,7 +89,7 @@
         "source": "url",
         "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-pm.git"
       },
-      "version": "4.0.2",
+      "version": "4.1.0",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",
