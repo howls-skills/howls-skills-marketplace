@@ -86,6 +86,23 @@ resolve_base() {
   esac
   MAN=$BASE/.howl/install/manifest.tsv
 }
+# A project manifest and the dirs around it may come from a clone: never write or delete through them blindly.
+safe_roots() { # die when a skill root (or its parent) resolves outside BASE
+  local r d real base; base=$(cd "$BASE" && pwd -P) || die "no such directory: $BASE"
+  for r in "$A" "$C"; do
+    d=$BASE/$r; [ -d "$d" ] || d=$BASE/${r%/*}; [ -d "$d" ] || continue
+    real=$(cd "$d" && pwd -P) || die "cannot resolve $d"
+    case $real/ in "$base"/*) ;; *) die "$d resolves outside $BASE ($real); refusing to touch it" ;; esac
+  done
+}
+man_ok() { # kind path extra → 0 only for a record install.sh itself could have written in this scope
+  case $1:$2 in
+    dir:"$A"/* | dir:"$C"/* | link:"$A"/* | link:"$C"/*) case ${2#*/skills/} in '' | *[!a-z0-9-]*) return 1 ;; esac ;;
+    wrapper:.howl/bin/playwright-mcp.sh | agyjson:.gemini/config/skills.json) [ "$SCOPE" = user ] ;;
+    mcp:mcp:codex | mcp:mcp:agy) [ "$SCOPE" = user ] && [ "$3" = playwright ] ;;
+    *) return 1 ;;
+  esac
+}
 
 # --- manifest: "kind<TAB>path-relative-to-BASE<TAB>extra", sorted, no timestamps ---------------------------------
 owned() { [ -f "$MAN" ] && awk -F'\t' -v p="$1" '$2==p{f=1} END{exit !f}' "$MAN"; }
@@ -260,8 +277,9 @@ status() {
 uninstall() {
   local k p x
   [ -f "$MAN" ] || { say "nothing to uninstall: no $MAN"; return; }
+  safe_roots
   while IFS=$'\t' read -r k p x; do
-    case $p in /* | *..*) warn "bad manifest path: $p"; continue ;; esac
+    man_ok "$k" "$p" "$x" || { warn "ignored manifest line: $k $p"; continue; }
     note remove "$k $p"; [ $DRY = 1 ] && continue
     case $k in
       dir) [ -d "$BASE/$p" ] && [ ! -L "$BASE/$p" ] && rm -rf "${BASE:?}/$p" ;;
@@ -308,6 +326,7 @@ install() {
   if [ "$MAIN" = claude ] && [ $needC = 1 ]; then REAL=$C; [ $needA = 1 ] && LINK=$A
   elif [ $needA = 1 ]; then REAL=$A; [ $needC = 1 ] && LINK=$C; fi
   [ -n "$REAL" ] || die "nothing to install: no provider root left"
+  safe_roots
   say "providers: claude=${CLAUDE_BIN:--} codex=${CODEX_BIN:--} agy=${AGY_BIN:--}"
   say "plan: main=$MAIN workers=${WORKERS:-none} scope=$SCOPE base=$BASE real=$REAL link=${LINK:--} copy=$COPY repos=$REPOS ref=$REF"
   if [ $YES = 0 ] && [ $DRY = 0 ] && tty_ok; then
@@ -426,6 +445,13 @@ self_check() {
   run --scope project --project "$P" --main agy --workers claude || fail "project exit"
   commit "$P" skills; git clone -q "$P" "$T/clone"
   t "project links resolve after clone" test -r "$T/clone/.claude/skills/pm-init/SKILL.md"
+  printf 'dir\t.git\t\nlink\tf\t\nmcp\tmcp:codex\tplaywright\n' >>"$P/.howl/install/manifest.tsv"
+  run --scope project --project "$P" --uninstall || fail "project uninstall exit"
+  t "forged manifest lines ignored" test -d "$P/.git" -a -f "$P/f" -a "$(grep -c '^codex mcp remove' "$T/log")" = 1
+  t "project uninstall removes its skills" test ! -e "$P/.agents/skills/pm-init" -a ! -L "$P/.claude/skills/pm-init"
+  mkdir "$T/outside" "$T/evil"; ln -s "$T/outside" "$T/evil/.agents"
+  run --scope project --project "$T/evil" --main agy --workers none && fail "skill root outside the project must be refused"
+  t "nothing written outside the project" test -z "$(ls -A "$T/outside")"
   git -C "$P" worktree add -q "$T/wt" 2>/dev/null
   run --scope project --project "$T/wt" && fail "linked worktree must be refused"
   say "self-check: ok"
