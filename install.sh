@@ -87,13 +87,12 @@ resolve_base() {
   MAN=$BASE/.howl/install/manifest.tsv
 }
 # A project manifest and the dirs around it may come from a clone: never write or delete through them blindly.
-safe_roots() { # die when a skill root (or its parent) resolves outside BASE
-  local r d real base; base=$(cd "$BASE" && pwd -P) || die "no such directory: $BASE"
-  for r in "$A" "$C"; do
-    d=$BASE/$r; [ -d "$d" ] || d=$BASE/${r%/*}; [ -d "$d" ] || continue
-    real=$(cd "$d" && pwd -P) || die "cannot resolve $d"
-    case $real/ in "$base"/*) ;; *) die "$d resolves outside $BASE ($real); refusing to touch it" ;; esac
+safe_roots() { # project scope: no symlink anywhere on the way to a skill root (user scope trusts its own home)
+  local d; [ "$SCOPE" = project ] || return 0
+  for d in "${A%/*}" "$A" "${C%/*}" "$C"; do
+    [ -L "$BASE/$d" ] && die "$BASE/$d is a symlink; refusing to write or delete through it"
   done
+  return 0
 }
 man_ok() { # kind path extra → 0 only for a record install.sh itself could have written in this scope
   case $1:$2 in
@@ -452,6 +451,10 @@ self_check() {
   mkdir "$T/outside" "$T/evil"; ln -s "$T/outside" "$T/evil/.agents"
   run --scope project --project "$T/evil" --main agy --workers none && fail "skill root outside the project must be refused"
   t "nothing written outside the project" test -z "$(ls -A "$T/outside")"
+  mkdir -p "$T/alias/.agents" "$T/alias/src" "$T/alias/.howl/install"; ln -s .. "$T/alias/.agents/skills"; echo x >"$T/alias/src/keep"
+  printf 'dir\t.agents/skills/src\t\n' >"$T/alias/.howl/install/manifest.tsv"
+  run --scope project --project "$T/alias" --uninstall && fail "skill root that is a symlink must be refused"
+  t "in-project symlink alias deletes nothing" test -f "$T/alias/src/keep"
   git -C "$P" worktree add -q "$T/wt" 2>/dev/null
   run --scope project --project "$T/wt" && fail "linked worktree must be refused"
   say "self-check: ok"
