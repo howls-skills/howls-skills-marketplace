@@ -34,12 +34,12 @@
     },
     {
       "name": "howls-orca",
-      "description": "PM điều phối team qua Orca (stablyai/orca), kênh thực thi chính bằng pane terminal Orca cho pm-orchestrate: một run = một tab, mỗi vai một pane split, chờ bằng orca terminal wait không polling; worktree ở .howl/.wt/, thứ tự provider agy > codex > claude ở .howl/orca.yaml, xoay account bằng hag/hcx/hcc. Thay cho howls-herdr (đã ngừng phát triển).",
+      "description": "PM điều phối team qua Orca (stablyai/orca), kênh thực thi chính bằng pane terminal Orca cho pm-orchestrate: một run = một tab, pane gốc là PM kiêm BA, Dev / Tester / DevOps mỗi vai một pane split, chờ bằng orca terminal wait không polling; worktree ở .howl/.wt/, thứ tự provider agy > codex > claude ở .howl/orca.yaml, xoay account bằng hag/hcx/hcc. Thay cho howls-herdr (đã ngừng phát triển).",
       "source": {
         "source": "url",
         "url": "https://github.com/howls-skills/howls-orca.git"
       },
-      "version": "0.6.0",
+      "version": "0.7.0",
       "category": "productivity",
       "skills": [
         "./"
@@ -68,12 +68,12 @@
     },
     {
       "name": "howls-tester",
-      "description": "Bộ skill vai Tester (blackbox) dùng chung nhiều dự án, ứng dụng web và/hoặc API, mọi tech stack: viết checklist / test case Excel từ SRS hoặc đặc tả API theo mức happy / normal / carefully và audit độ phủ, chạy test (web ưu tiên trình duyệt của Orca, Playwright MCP làm dự phòng, tự đăng nhập bằng tài khoản test trong .howl/tester/.env; API bằng HTTP) ghi kết quả ngay từng case, gom batch bug và retest theo batch fix của dev, lưu bằng chứng lỗi (ảnh khoanh đỏ, request + response), báo cáo kết quả kiểm thử + kết luận nghiệm thu; cấu hình từng dự án qua .howls-tester.json.",
+      "description": "Bộ skill vai Tester (blackbox) dùng chung nhiều dự án, ứng dụng web và/hoặc API, mọi tech stack: viết checklist / test case Excel từ SRS hoặc đặc tả API theo mức happy / normal / carefully và audit độ phủ, chạy test (web bằng trình duyệt của Orca, Playwright MCP chỉ khi brief / cấu hình ghi rõ, tự đăng nhập bằng tài khoản test trong .howl/tester/.env; API bằng HTTP) ghi kết quả ngay từng case, gom batch bug và retest theo batch fix của dev, lưu bằng chứng lỗi (ảnh khoanh đỏ, request + response), báo cáo kết quả kiểm thử + kết luận nghiệm thu; cấu hình từng dự án qua .howls-tester.json.",
       "source": {
         "source": "url",
         "url": "https://github.com/howls-skills/howls-tester.git"
       },
-      "version": "4.2.0",
+      "version": "5.0.0",
       "category": "productivity",
       "skills": [
         "./skills/tester-evidence",
@@ -89,7 +89,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-pm.git"
       },
-      "version": "6.0.0",
+      "version": "7.0.0",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",
@@ -121,7 +121,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-dev.git"
       },
-      "version": "4.0.0",
+      "version": "5.0.0",
       "category": "development",
       "skills": [
         "./skills/dev-bugfix",
