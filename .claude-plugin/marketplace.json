@@ -39,7 +39,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-orca.git"
       },
-      "version": "0.7.0",
+      "version": "0.7.1",
       "category": "productivity",
       "skills": [
         "./"
