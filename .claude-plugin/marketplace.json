@@ -34,12 +34,12 @@
     },
     {
       "name": "howls-orca",
-      "description": "PM điều phối team qua Orca (stablyai/orca), kênh thực thi chính bằng pane terminal Orca cho pm-orchestrate: một run = một tab, pane gốc là PM kiêm BA, Dev / Tester / DevOps mỗi vai một pane split, chờ bằng orca terminal wait không polling; worktree ở .howl/.wt/, thứ tự provider agy > codex > claude ở .howl/orca.yaml, xoay account bằng hag/hcx/hcc. Thay cho howls-herdr (đã ngừng phát triển).",
+      "description": "PM điều phối team qua Orca (stablyai/orca), kênh thực thi chính bằng pane terminal Orca cho pm-orchestrate: một run = một tab, pane gốc là PM kiêm BA, Dev / Tester / DevOps mỗi vai một pane split, chờ bằng orca terminal wait không polling; worktree ở .howl/.wt/, pane chạy agy rồi codex, script tự kiểm quota để chọn provider và account (hag/hcx), cả hai hết quota thì giao cho subagent claude; cấu hình ở .howl/orca.yaml. Thay cho howls-herdr (đã ngừng phát triển).",
       "source": {
         "source": "url",
         "url": "https://github.com/howls-skills/howls-orca.git"
       },
-      "version": "0.7.1",
+      "version": "0.8.0",
       "category": "productivity",
       "skills": [
         "./"
@@ -89,7 +89,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-pm.git"
       },
-      "version": "7.0.0",
+      "version": "7.1.0",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",
@@ -121,7 +121,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-dev.git"
       },
-      "version": "5.0.0",
+      "version": "5.0.1",
       "category": "development",
       "skills": [
         "./skills/dev-bugfix",
