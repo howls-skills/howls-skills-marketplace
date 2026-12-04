@@ -89,7 +89,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-pm.git"
       },
-      "version": "8.0.0",
+      "version": "8.0.1",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",
