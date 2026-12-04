@@ -21,12 +21,12 @@
     },
     {
       "name": "howls-herdr",
-      "description": "[DEPRECATED — dùng howls-orca] PM điều phối team qua Herdr, kênh thực thi bằng pane cho pm-orchestrate: pane gốc và worker chạy claude, codex hoặc agy; mọi vai dùng chung thứ tự provider agy > codex > claude ở .howl/herdr.yaml (chỉ đổi khi mọi account hết quota), xoay account bằng hag/hcx/hcc; pane giữ ấm theo vai, plan gate theo tier, chờ theo sự kiện không polling. Chỉ còn sửa lỗi, không thêm tính năng.",
+      "description": "[DEPRECATED — dùng howls-orca] PM điều phối team qua Herdr, kênh thực thi bằng pane cho pm-orchestrate: pane gốc và worker chạy claude, codex hoặc agy; mọi vai dùng chung thứ tự provider agy > codex > claude ở .howl/herdr.yaml (chỉ đổi khi mọi account hết quota), xoay account bằng howl; pane giữ ấm theo vai, plan gate theo tier, chờ theo sự kiện không polling. Chỉ còn sửa lỗi, không thêm tính năng.",
       "source": {
         "source": "url",
         "url": "https://github.com/howls-skills/howls-herdr.git"
       },
-      "version": "15.2.0",
+      "version": "16.0.0",
       "category": "productivity",
       "skills": [
         "./"
@@ -34,12 +34,12 @@
     },
     {
       "name": "howls-orca",
-      "description": "PM điều phối team qua Orca (stablyai/orca): Claude lên plan + tài liệu trong plan mode (một gate), agy / codex chạy bằng pane Orca, muse chạy headless, Claude tự kiểm diff + gates rồi merge; dev bắt buộc, tester / devops tuỳ chọn; pane được clear trước brief mới; quota quyết định provider (howl), cả ba hết thì giao subagent claude; cấu hình ở .howl/orca.yaml. Vẫn làm executor cho pm-orchestrate. Thay cho howls-herdr.",
+      "description": "PM điều phối team qua Orca (stablyai/orca): Claude làm rõ quyết định và duyệt cổng, BA chạy trên pane agy model Neon (auto-neon), dev / tester / devops chạy Frontier DAG trên pane agy / codex hoặc muse headless, subagent sonnet merger tự kiểm targeted test và merge, review 2 trục song song ở cuối nhánh; cấu hình ở .howl/orca.yaml. Làm executor cho pm-orchestrate hoặc chạy độc lập. Thay cho howls-herdr.",
       "source": {
         "source": "url",
         "url": "https://github.com/howls-skills/howls-orca.git"
       },
-      "version": "2.0.1",
+      "version": "3.0.0",
       "category": "productivity",
       "skills": [
         "./"
@@ -68,12 +68,12 @@
     },
     {
       "name": "howls-tester",
-      "description": "Bộ skill vai Tester (blackbox) dùng chung nhiều dự án, ứng dụng web và/hoặc API, mọi tech stack: viết checklist / test case Excel từ SRS hoặc đặc tả API theo mức happy / normal / carefully và audit độ phủ, chạy test (web bằng trình duyệt của Orca, Playwright MCP chỉ khi brief / cấu hình ghi rõ, tự đăng nhập bằng tài khoản test trong .howl/tester/.env; API bằng HTTP) ghi kết quả ngay từng case, gom batch bug và retest theo batch fix của dev, lưu bằng chứng lỗi (ảnh khoanh đỏ, request + response), báo cáo kết quả kiểm thử + kết luận nghiệm thu; cấu hình từng dự án qua .howls-tester.json.",
+      "description": "Bộ skill vai Tester (blackbox) dùng chung nhiều dự án, ứng dụng web và/hoặc API, mọi tech stack: viết checklist / test case Excel từ SRS hoặc đặc tả API theo mức happy (fast-path gọn) / normal / carefully và audit độ phủ, chạy test (web bằng trình duyệt của Orca, Playwright MCP chỉ khi brief / cấu hình ghi rõ, tự đăng nhập bằng tài khoản test trong .howl/tester/.env; API bằng HTTP) ghi kết quả ngay từng case, gom batch bug và retest theo batch fix của dev, lưu bằng chứng lỗi (ảnh khoanh đỏ, request + response), báo cáo kết quả kiểm thử + kết luận nghiệm thu; cấu hình từng dự án qua .howls-tester.json.",
       "source": {
         "source": "url",
         "url": "https://github.com/howls-skills/howls-tester.git"
       },
-      "version": "5.0.0",
+      "version": "6.0.0",
       "category": "productivity",
       "skills": [
         "./skills/tester-evidence",
@@ -84,12 +84,12 @@
     },
     {
       "name": "howls-pm",
-      "description": "Bộ skill vai PM cho Claude Code, dùng cho mọi tech stack: pm-orchestrate lập kế hoạch, chia task, chạy 2 gate (SRS + design + task plan; nghiệm thu), điều phối BA, Dev, Tester, DevOps song song và chuyển batch bug/fix giữa các vai, giữ ledger run trong .howl/pm/; pm-init cài block quản lý howl:context vào AGENTS.md (CLAUDE.md chỉ @import AGENTS.md) và khung .howl/; pm-case-study ghi nhận và nhắc lại bài học; pm-evolve điều phối skill dự án cho từng vai (override / custom) kiểm tra sau khi nâng cấp core, export/import skill dự án giữa các dự án; pm-bug-sync xuất danh sách bug ra xlsx và cập nhật trạng thái bug có nguồn Jira, chỉ khi người dùng yêu cầu.",
+      "description": "Bộ skill vai PM cho Claude Code, dùng cho mọi tech stack: pm-orchestrate lập kế hoạch, chia task lát dọc Frontier DAG, chạy 2 gate (SRS/design + task plan; nghiệm thu), điều phối BA (pane agy Neon dưới pm-orca), Dev, Tester, DevOps song song qua merger sonnet và review 2 trục cuối nhánh, giữ ledger run trong .howl/pm/; pm-init cài block quản lý howl:context vào AGENTS.md và khung .howl/; pm-case-study ghi nhận và nhắc lại bài học; pm-evolve điều phối skill dự án (override / custom), doctor, export/import; pm-bug-sync xuất bug ra xlsx và đồng bộ trạng thái Jira khi người dùng yêu cầu.",
       "source": {
         "source": "url",
         "url": "https://github.com/howls-skills/howls-pm.git"
       },
-      "version": "7.1.1",
+      "version": "8.0.0",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",
@@ -101,12 +101,12 @@
     },
     {
       "name": "howls-ba",
-      "description": "Bộ skill vai BA dùng chung mọi dự án, mọi tech stack: ba-srs đọc hiểu hoặc viết SRS ≤ 1 trang (entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, acceptance, câu hỏi mở); ba-design viết tài liệu thiết kế (bố cục module, phân tầng, data model, API + mã lỗi, kiểm tra sau deploy) + ADR, lưu dưới .howl/ba/; ba-ui là nơi duy nhất viết .howl/ba/DESIGN.md (nguồn sự thật UI) — bắt đầu rỗng, lớn dần theo từng màn hình.",
+      "description": "Bộ skill vai BA dùng chung mọi dự án, mọi tech stack: ba-srs đọc hiểu hoặc viết SRS ≤ 1 trang (entity + bảng trường có nguồn, vòng đời trạng thái, transition, ma trận role → capability, audit event, interface, acceptance, câu hỏi mở, kèm mục Technical notes & Test seams gọn cho cỡ M/CRUD); ba-design viết tài liệu thiết kế delta + ADR cho cỡ L, lưu dưới .howl/ba/; ba-ui là nơi duy nhất viết .howl/ba/DESIGN.md (nguồn sự thật UI) — bắt đầu rỗng, lớn dần theo từng màn hình.",
       "source": {
         "source": "url",
         "url": "https://github.com/howls-skills/howls-ba.git"
       },
-      "version": "3.1.0",
+      "version": "4.0.0",
       "category": "development",
       "skills": [
         "./skills/ba-design",
@@ -116,12 +116,12 @@
     },
     {
       "name": "howls-dev",
-      "description": "Bộ skill vai Dev dùng chung mọi dự án, mọi tech stack: bản đồ codebase đã xác minh, làm task theo plan + TDD + unit test C1 ≥ 90%, sửa bug theo batch từ tester kèm test hồi quy, review chéo + lint/typecheck/build/unit/coverage, tài liệu README/CHANGELOG/flow; đầu ra dưới .howl/dev/.",
+      "description": "Bộ skill vai Dev dùng chung mọi dự án, mọi tech stack: bản đồ codebase đã xác minh, làm task theo vertical TDD + unit test C1 ≥ 90%, sửa bug theo batch từ tester kèm test hồi quy, review 2 trục song song (Spec / Standards + Fowler smells) + lint/typecheck/build/unit/coverage, tài liệu README/CHANGELOG/flow; đầu ra dưới .howl/dev/.",
       "source": {
         "source": "url",
         "url": "https://github.com/howls-skills/howls-dev.git"
       },
-      "version": "5.0.1",
+      "version": "6.0.0",
       "category": "development",
       "skills": [
         "./skills/dev-bugfix",
@@ -138,7 +138,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-devops.git"
       },
-      "version": "1.2.0",
+      "version": "2.0.0",
       "category": "development",
       "skills": [
         "./skills/devops-deploy",
