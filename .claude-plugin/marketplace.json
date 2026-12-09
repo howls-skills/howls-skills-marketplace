@@ -34,12 +34,12 @@
     },
     {
       "name": "howls-orca",
-      "description": "PM điều phối team qua Orca (stablyai/orca): Claude làm rõ quyết định và duyệt cổng, BA chạy trên pane agy model Neon (auto-neon), dev / tester / devops chạy Frontier DAG trên pane agy / codex hoặc muse headless, subagent sonnet merger tự kiểm targeted test và merge, review 2 trục song song ở cuối nhánh; cấu hình ở .howl/orca.yaml. Làm executor cho pm-orchestrate hoặc chạy độc lập. Thay cho howls-herdr.",
+      "description": "PM điều phối team qua Orca (stablyai/orca): Claude làm rõ quyết định và duyệt cổng, BA chạy trên pane agy model Neon (auto-neon), dev / tester / devops chạy Frontier DAG trên pane agy / codex hoặc muse headless, script merge.sh tự kiểm targeted test và merge (không tốn lượt LLM), review 2 trục song song ở cuối nhánh; cấu hình ở .howl/orca.yaml. Làm executor cho pm-orchestrate hoặc chạy độc lập. Thay cho howls-herdr.",
       "source": {
         "source": "url",
         "url": "https://github.com/howls-skills/howls-orca.git"
       },
-      "version": "3.0.0",
+      "version": "4.0.0",
       "category": "productivity",
       "skills": [
         "./"
@@ -89,7 +89,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-pm.git"
       },
-      "version": "8.0.1",
+      "version": "8.0.2",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",
