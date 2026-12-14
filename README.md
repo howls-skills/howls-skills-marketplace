@@ -15,6 +15,7 @@ Nguồn chính: GitHub (org private) `github.com/howls-skills/<repo>`. Bản d�
 | `howls-ba` | [howls-skills/howls-ba](https://github.com/howls-skills/howls-ba) | Vai BA: `ba-srs` (đọc hiểu/viết SRS), `ba-design` (thiết kế, kiến trúc, ADR), `ba-ui` (`.howl/ba/DESIGN.md`, nguồn sự thật UI); đầu ra `.howl/ba/`. |
 | `howls-dev` | [howls-skills/howls-dev](https://github.com/howls-skills/howls-dev) | Vai Dev: `dev-codemap`, `dev-implement` (plan task, code, unit test C1 ≥ 90%), `dev-review`, `dev-bugfix` (fix theo batch), `dev-docs`; đầu ra `.howl/dev/`. |
 | `howls-devops` | [howls-skills/howls-devops](https://github.com/howls-skills/howls-devops) | Vai DevOps: `devops-pipeline` (CI/CD), `devops-deploy`, `devops-release`, `devops-monitor`; đầu ra `.howl/devops/`. |
+| `howls-lib` | [howls-skills/howls-lib](https://github.com/howls-skills/howls-lib) (chưa đẩy lên GitHub) | Thư viện script dùng chung của bộ howls (`resolve-cmds`, `c1-gate`, `changelog`, `batch_table`, `xlsx_xml`, `mask-secrets`…); skill gọi `../howls-lib/scripts/<tên>`. `install.sh` tự cài kèm khi chọn pm/dev/tester/devops. Chế độ Claude plugin chưa hỗ trợ (đường dẫn anh em không có trong plugin cache) — dùng `install.sh`. |
 | `howls-team` | [plugins/howls-team](plugins/howls-team) | Bộ gộp (chỉ cho Claude plugin), không có skill riêng, có lệnh `/pm <yêu cầu>` (= `pm-orchestrate`): cài một lệnh được cả howls-pm, howls-ba, howls-dev, howls-tester, howls-devops, howls-orca, howls-herdr (deprecated) qua `dependencies`. |
 
 ## Cài đặt (chính): `install.sh`

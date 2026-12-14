@@ -11,7 +11,8 @@ Usage: bash install.sh [flags]            (no flags on a terminal: asks main / w
   --workers a,b|none        other providers to serve (default: every other installed provider)
   --scope user|project      user: ~/.claude/skills + ~/.agents/skills; project: <project>/.claude|.agents/skills
   --project DIR             project root for --scope project (default: git top level of cwd)
-  --repos LIST              default pm,ba,dev,tester,devops,orca; also herdr (deprecated), teacher
+  --repos LIST              default pm,ba,dev,tester,devops,orca,lib; also herdr (deprecated), teacher
+                            (lib = howls-lib, script dùng chung; tự thêm khi chọn pm|dev|tester|devops)
   --from DIR                use the howls-* working trees in DIR (no network; --ref ignored)
   --ref latest|main|TAG     ref to export (default latest = newest tag)
   --copy                    real copies in both roots, no symlinks
@@ -29,7 +30,7 @@ has() { case ",$1," in *",$2,"*) return 0 ;; esac; return 1; }
 tty_ok() { { : </dev/tty; } 2>/dev/null; }
 ask() { local a; printf '%s [%s]: ' "$1" "$2" >/dev/tty; read -r a </dev/tty || a=; printf '%s' "${a:-$2}"; }
 
-MAIN= WORKERS=- SCOPE=user PROJECT= REPOS=pm,ba,dev,tester,devops,orca FROM= REF=latest
+MAIN= WORKERS=- SCOPE=user PROJECT= REPOS=pm,ba,dev,tester,devops,orca,lib FROM= REF=latest
 COPY=0 ADOPT=0 REPLACE=0 PW=0 DRY=0 YES=0 MODE=install NARGS=$#
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 while [ $# -gt 0 ]; do
@@ -49,6 +50,8 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+# script của pm|dev|tester|devops gọi ../howls-lib/scripts — cài kèm
+case ",$REPOS," in *,lib,*) ;; *,pm,* | *,dev,* | *,tester,* | *,devops,*) REPOS=$REPOS,lib ;; esac
 
 # --- providers: never trust shell aliases / functions; call CLIs by absolute path ---------------------------------
 unset -f claude codex agy npx 2>/dev/null || true
@@ -307,7 +310,7 @@ install() {
   done
   for r in $(words "$REPOS"); do
     case $r in
-      pm | ba | dev | tester | devops | orca) ;;
+      pm | ba | dev | tester | devops | orca | lib) ;;
       herdr) warn "howls-herdr is deprecated — use orca (pm-orca)" ;;
       teacher) warn "howls-teacher: also run its own install.sh for the Python deps" ;;
       *) die "unknown repo: $r" ;;
@@ -377,6 +380,9 @@ self_check() {
   P=$T/remote/howls-orca.git; git init -q "$P"; mkdir -p "$P/references"
   printf -- '---\nname: "pm-orca"\n---\n' >"$P/SKILL.md"; for x in references/r.md README.md CHANGELOG.md CLAUDE.md; do echo x >"$P/$x"; done
   commit "$P" init v1.0.0
+  P=$T/remote/howls-lib.git; git init -q "$P"; mkdir -p "$P/scripts"
+  printf -- '---\nname: howls-lib\n---\n' >"$P/SKILL.md"; echo x >"$P/scripts/s.sh"
+  commit "$P" init v1.0.0
   fail() { say "self-check: FAIL: $*"; sed 's/^/  | /' "$T/out"; exit 1; }
   t() { local m=$1; shift; "$@" || fail "$m"; }
   run() { env HOME="$H" XDG_CACHE_HOME="$H/.cache" HOWLS_REMOTE_BASE="$T/remote" STUB_DIR="$T" PATH="$T/bin:$PATH" \
@@ -400,6 +406,7 @@ self_check() {
   t "C link readable" test -r "$H/.claude/skills/pm-orca/SKILL.md"
   t "default ref is v1.10.0" grep -qx v=1.10.0 "$H/.agents/skills/pm-init/SKILL.md"
   t "root layout keeps SKILL.md + references" test -f "$H/.agents/skills/pm-orca/references/r.md"
+  t "lib auto-added with pm" test -f "$H/.agents/skills/howls-lib/scripts/s.sh"
   for x in README.md CHANGELOG.md CLAUDE.md .git; do t "root layout drops $x" test ! -e "$H/.agents/skills/pm-orca/$x"; done
   t "npx-locked dir untouched" grep -qx npx "$H/.agents/skills/pm-orchestrate/SKILL.md"
   t "npx hint printed" grep -q "npx skills remove -g pm-orchestrate" "$T/out"
