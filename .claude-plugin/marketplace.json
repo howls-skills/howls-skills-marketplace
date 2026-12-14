@@ -39,7 +39,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-orca.git"
       },
-      "version": "4.2.0",
+      "version": "4.3.0",
       "category": "productivity",
       "skills": [
         "./"
@@ -73,7 +73,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-tester.git"
       },
-      "version": "6.1.0",
+      "version": "7.0.0",
       "category": "productivity",
       "skills": [
         "./skills/tester-evidence",
@@ -89,7 +89,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-pm.git"
       },
-      "version": "9.1.0",
+      "version": "10.0.0",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",
@@ -106,7 +106,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-ba.git"
       },
-      "version": "4.0.0",
+      "version": "5.0.0",
       "category": "development",
       "skills": [
         "./skills/ba-design",
@@ -121,7 +121,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-dev.git"
       },
-      "version": "7.0.0",
+      "version": "8.0.0",
       "category": "development",
       "skills": [
         "./skills/dev-bugfix",
@@ -138,7 +138,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-devops.git"
       },
-      "version": "2.1.1",
+      "version": "3.0.0",
       "category": "development",
       "skills": [
         "./skills/devops-deploy",
