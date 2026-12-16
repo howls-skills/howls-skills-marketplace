@@ -2,11 +2,10 @@
 
 Marketplace `howls-skills` — bộ skill cá nhân của Howl. Repo này chứa `.claude-plugin/marketplace.json` và `install.sh` (cài skill cho claude, codex, agy); mỗi plugin nằm ở repo riêng, có version, changelog và tag `vX.Y.Z` riêng.
 
-Nguồn chính: GitHub (org private) `github.com/howls-skills/<repo>`. Bản dự phòng: `scm.howlpendragon.io.vn/howls-skills/<repo>` — có thể cũ hơn GitHub; repo marketplace ở đó tên `howls-skills.git`, chưa có `howls-orca`; `howls-claude-init` chỉ có ở scm.
+Nguồn: GitHub `github.com/howls-skills/<repo>` (public). Remote dự phòng và repo cá nhân không nằm trong repo này: khai báo trong file cấu hình riêng (mục "Cấu hình cá nhân" bên dưới).
 
 | Plugin | Repo | Việc |
 |---|---|---|
-| `howls-claude-init` | [howls-skills/howls-claude-init](https://scm.howlpendragon.io.vn/howls-skills/howls-claude-init) (chỉ có ở scm) | Bootstrap Claude Code trên máy mới: settings.json, CLAUDE.md, marketplace, plugin, skill, MCP server, alias shell. |
 | `howls-orca` | [howls-skills/howls-orca](https://github.com/howls-skills/howls-orca) | Kênh thực thi chính của PM (`pm-orca`): chạy team qua terminal Orca (stablyai/orca) — một run = một tab, pane gốc là PM (Claude), **BA chạy trên pane `agy` model Neon (`auto-neon`)**, Dev / Tester / DevOps chạy Frontier DAG trên pane agy / codex hoặc muse headless, `scripts/merge.sh` kiểm targeted test và merge (không tốn lượt LLM); worktree ở `.howl/.wt/`; xoay account bằng `howl`. Nằm trong `howls-team`. |
 | `howls-herdr` | [howls-skills/howls-herdr](https://github.com/howls-skills/howls-herdr) | **Deprecated — dùng `howls-orca`.** PM (`pm-herdr`) chạy team qua pane Herdr; chỉ còn sửa lỗi, giữ để tương thích. |
 | `howls-tester` | [howls-skills/howls-tester](https://github.com/howls-skills/howls-tester) | Vai Tester: `tester-testcase` (test case blackbox từ SRS, mức happy/normal/carefully), `tester-run` (chạy web/API, ghi kết quả ngay, batch bug, retest), `tester-evidence`, `tester-report`; test web bằng trình duyệt của Orca, Playwright MCP chỉ khi brief / cấu hình ghi rõ; tự đăng nhập bằng tài khoản test trong `.howl/tester/.env`; đầu ra `.howl/tester/`. |
@@ -15,12 +14,12 @@ Nguồn chính: GitHub (org private) `github.com/howls-skills/<repo>`. Bản d�
 | `howls-ba` | [howls-skills/howls-ba](https://github.com/howls-skills/howls-ba) | Vai BA: `ba-srs` (đọc hiểu/viết SRS), `ba-design` (thiết kế, kiến trúc, ADR), `ba-ui` (`.howl/ba/DESIGN.md`, nguồn sự thật UI); đầu ra `.howl/ba/`. |
 | `howls-dev` | [howls-skills/howls-dev](https://github.com/howls-skills/howls-dev) | Vai Dev: `dev-codemap`, `dev-implement` (plan task, code, unit test C1 ≥ 90%), `dev-review`, `dev-bugfix` (fix theo batch), `dev-docs`; đầu ra `.howl/dev/`. |
 | `howls-devops` | [howls-skills/howls-devops](https://github.com/howls-skills/howls-devops) | Vai DevOps: `devops-pipeline` (CI/CD), `devops-deploy`, `devops-release`, `devops-monitor`; đầu ra `.howl/devops/`. |
-| `howls-lib` | [howls-skills/howls-lib](https://github.com/howls-skills/howls-lib) (chưa đẩy lên GitHub) | Thư viện script dùng chung của bộ howls (`resolve-cmds`, `c1-gate`, `changelog`, `batch_table`, `xlsx_xml`, `mask-secrets`…); skill gọi `../howls-lib/scripts/<tên>`. `install.sh` tự cài kèm khi chọn pm/dev/tester/devops. Chế độ Claude plugin chưa hỗ trợ (đường dẫn anh em không có trong plugin cache) — dùng `install.sh`. |
+| `howls-lib` | [howls-skills/howls-lib](https://github.com/howls-skills/howls-lib) | Thư viện script dùng chung của bộ howls (`resolve-cmds`, `c1-gate`, `changelog`, `batch_table`, `xlsx_xml`, `mask-secrets`…); skill gọi `../howls-lib/scripts/<tên>`. `install.sh` tự cài kèm khi chọn pm/dev/tester/devops. Chế độ Claude plugin chưa hỗ trợ (đường dẫn anh em không có trong plugin cache) — dùng `install.sh`. |
 | `howls-team` | [plugins/howls-team](plugins/howls-team) | Bộ gộp (chỉ cho Claude plugin), không có skill riêng, có lệnh `/pm <yêu cầu>` (= `pm-orchestrate`): cài một lệnh được cả howls-pm, howls-ba, howls-dev, howls-tester, howls-devops, howls-orca, howls-herdr (deprecated) qua `dependencies`. |
 
 ## Cài đặt (chính): `install.sh`
 
-Một bản thật + symlink tương đối cho mọi provider (claude đọc `~/.claude/skills`, codex và agy đọc `~/.agents/skills`). Cần SSH key GitHub (repo private) hoặc `gh auth setup-git`.
+Một bản thật + symlink tương đối cho mọi provider (claude đọc `~/.claude/skills`, codex và agy đọc `~/.agents/skills`). Repo public nên không cần đăng nhập GitHub; SSH key chỉ giúp tải nhanh hơn.
 
 ```bash
 gh api -H 'Accept: application/vnd.github.raw' repos/howls-skills/howls-skills-marketplace/contents/install.sh | bash
@@ -40,6 +39,15 @@ gh api -H 'Accept: application/vnd.github.raw' repos/howls-skills/howls-skills-m
 | `--playwright` | cài `~/.howl/bin/playwright-mcp.sh` và đăng ký MCP `playwright` cho codex / agy |
 | `--dry-run`, `--status`, `--uninstall`, `--self-check`, `-y` | xem trước, kiểm tra trạng thái, gỡ đúng những gì script đã cài, tự kiểm tra trong HOME tạm, không hỏi |
 
+### Cấu hình cá nhân
+
+Thông tin riêng của từng người (máy chủ git dự phòng, repo cá nhân) đặt trong `${XDG_CONFIG_HOME:-~/.config}/howls/install.conf`, không commit vào repo nào. Mỗi dòng một khoá `KEY=VALUE`; script chỉ đọc như dữ liệu, không chạy nội dung file.
+
+```ini
+backup_remote=https://git.example.com/howls-skills   # thử sau GitHub: <base>/howls-<repo>.git
+extra_repos=claude-init                              # thêm howls-claude-init vào bộ mặc định khi không truyền --repos
+```
+
 Script chỉ sửa / xoá những gì nó ghi trong manifest (`~/.howl/install/manifest.tsv` hoặc `<project>/.howl/install/manifest.tsv`); chạy lại không đổi gì nếu nguồn không đổi.
 
 ## Cài đặt (thay thế): Claude Code plugin
@@ -50,7 +58,6 @@ Chỉ dùng claude, không cần codex / agy:
 claude plugin marketplace add git@github.com:howls-skills/howls-skills-marketplace.git
 claude plugin install howls-team@howls-skills   # = howls-pm + howls-ba + howls-dev + howls-tester + howls-devops + howls-orca + howls-herdr
 claude plugin install howls-teacher@howls-skills
-claude plugin install howls-claude-init@howls-skills
 # hoặc cài lẻ: howls-pm, howls-ba, howls-dev, howls-tester, howls-devops, howls-orca @howls-skills
 ```
 
@@ -60,8 +67,8 @@ Không cài cả plugin lẫn `install.sh` cho Claude: skill sẽ bị nạp hai
 
 - howls-orca: app Orca đang chạy và CLI `orca`.
 - howls-tester: Python 3 có openpyxl (+ Pillow); test web dùng trình duyệt của Orca, dự phòng Playwright MCP (`install.sh --playwright`, cần Node/npx).
-- howls-teacher: deps Python và chữ ký giáo viên (`install.sh` của repo đó); howls-claude-init: chạy `setup.mjs`; howls-herdr (deprecated): Herdr + agy. Chi tiết xem README từng repo.
+- howls-teacher: deps Python và chữ ký giáo viên (`install.sh` của repo đó); howls-herdr (deprecated): Herdr + agy. Chi tiết xem README từng repo.
 
 ## Release plugin
 
-Plugin release (bump version + tag `vX.Y.Z` ở repo plugin) ⇒ sync `version` của entry tương ứng trong `.claude-plugin/marketplace.json` ở đây; push `gh` (GitHub) trước, rồi `origin` (scm, dự phòng).
+Plugin release (bump version + tag `vX.Y.Z` ở repo plugin) ⇒ sync `version` của entry tương ứng trong `.claude-plugin/marketplace.json` ở đây; push `gh` (GitHub) trước, rồi remote dự phòng `origin` nếu có.

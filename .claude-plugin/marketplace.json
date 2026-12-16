@@ -1,24 +1,11 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "howls-skills",
-  "description": "Skill cá nhân của Howl: bootstrap Claude Code, PM điều phối team agent qua Orca (Herdr đã ngừng phát triển), bộ skill phát triển phần mềm PM/BA/Dev/Tester/DevOps (howls-team), bộ skill kiểm thử phần mềm (checklist/test case từ SRS, chạy test web/API, báo cáo) và bộ skill soạn tài liệu dạy học Toán và Tin học tiếng Việt; cài cho claude, codex, agy bằng install.sh.",
+  "description": "Skill cá nhân của Howl: PM điều phối team agent qua Orca (Herdr đã ngừng phát triển), bộ skill phát triển phần mềm PM/BA/Dev/Tester/DevOps (howls-team), bộ skill kiểm thử phần mềm (checklist/test case từ SRS, chạy test web/API, báo cáo) và bộ skill soạn tài liệu dạy học Toán và Tin học tiếng Việt; cài cho claude, codex, agy bằng install.sh.",
   "owner": {
     "name": "Howl"
   },
   "plugins": [
-    {
-      "name": "howls-claude-init",
-      "description": "Bootstrap Claude Code trên máy mới: settings.json, CLAUDE.md, marketplace, plugin, skill, MCP server, alias shell. Một script idempotent, chạy lại an toàn.",
-      "source": {
-        "source": "url",
-        "url": "https://scm.howlpendragon.io.vn/howls-skills/howls-claude-init.git"
-      },
-      "version": "1.0.1",
-      "category": "productivity",
-      "skills": [
-        "./"
-      ]
-    },
     {
       "name": "howls-herdr",
       "description": "[DEPRECATED — dùng howls-orca] PM điều phối team qua Herdr, kênh thực thi bằng pane cho pm-orchestrate: pane gốc và worker chạy claude, codex hoặc agy; mọi vai dùng chung thứ tự provider agy > codex > claude ở .howl/herdr.yaml (chỉ đổi khi mọi account hết quota), xoay account bằng howl; pane giữ ấm theo vai, plan gate theo tier, chờ theo sự kiện không polling. Chỉ còn sửa lỗi, không thêm tính năng.",
@@ -52,7 +39,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-teacher.git"
       },
-      "version": "5.0.1",
+      "version": "5.0.2",
       "category": "education",
       "skills": [
         "./skills/howls-core",
@@ -89,7 +76,7 @@
         "source": "url",
         "url": "https://github.com/howls-skills/howls-pm.git"
       },
-      "version": "10.0.0",
+      "version": "10.0.1",
       "category": "development",
       "skills": [
         "./skills/pm-bug-sync",

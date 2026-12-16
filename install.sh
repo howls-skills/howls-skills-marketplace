@@ -13,6 +13,9 @@ Usage: bash install.sh [flags]            (no flags on a terminal: asks main / w
   --project DIR             project root for --scope project (default: git top level of cwd)
   --repos LIST              default pm,ba,dev,tester,devops,orca,lib; also herdr (deprecated), teacher
                             (lib = howls-lib, script dùng chung; tự thêm khi chọn pm|dev|tester|devops)
+Personal settings (never in this repo): ${XDG_CONFIG_HOME:-~/.config}/howls/install.conf, KEY=VALUE lines:
+  backup_remote=<base URL>  extra remote tried after GitHub: <base>/howls-<repo>.git
+  extra_repos=a,b           extra repos (howls-<name>) added to the default set when --repos is not given
   --from DIR                use the howls-* working trees in DIR (no network; --ref ignored)
   --ref latest|main|TAG     ref to export (default latest = newest tag)
   --copy                    real copies in both roots, no symlinks
@@ -30,7 +33,14 @@ has() { case ",$1," in *",$2,"*) return 0 ;; esac; return 1; }
 tty_ok() { { : </dev/tty; } 2>/dev/null; }
 ask() { local a; printf '%s [%s]: ' "$1" "$2" >/dev/tty; read -r a </dev/tty || a=; printf '%s' "${a:-$2}"; }
 
-MAIN= WORKERS=- SCOPE=user PROJECT= REPOS=pm,ba,dev,tester,devops,orca,lib FROM= REF=latest
+MAIN= WORKERS=- SCOPE=user PROJECT= REPOS=pm,ba,dev,tester,devops,orca,lib FROM= REF=latest REPOS_SET=0
+# personal settings live outside the repo; parsed as data, never sourced
+CONF=${XDG_CONFIG_HOME:-$HOME/.config}/howls/install.conf BACKUP= EXTRA=
+if [ -f "$CONF" ]; then
+  while IFS='=' read -r k v; do
+    case $k in backup_remote) BACKUP=${v%/} ;; extra_repos) EXTRA=$v ;; esac
+  done < <(grep -E '^(backup_remote|extra_repos)=' "$CONF")
+fi
 COPY=0 ADOPT=0 REPLACE=0 PW=0 DRY=0 YES=0 MODE=install NARGS=$#
 SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 while [ $# -gt 0 ]; do
@@ -39,7 +49,7 @@ while [ $# -gt 0 ]; do
     --workers) WORKERS=${2:-}; shift ;;
     --scope) SCOPE=${2:-}; shift ;;
     --project) PROJECT=${2:-}; shift ;;
-    --repos) REPOS=${2:-}; shift ;;
+    --repos) REPOS=${2:-}; REPOS_SET=1; shift ;;
     --from) FROM=${2:-}; shift ;;
     --ref) REF=${2:-}; shift ;;
     --copy) COPY=1 ;; --adopt) ADOPT=1 ;; --replace-plugins) REPLACE=1 ;; --playwright) PW=1 ;;
@@ -50,6 +60,7 @@ while [ $# -gt 0 ]; do
   esac
   shift
 done
+[ $REPOS_SET = 0 ] && [ -n "$EXTRA" ] && REPOS=$REPOS,$EXTRA
 # script của pm|dev|tester|devops gọi ../howls-lib/scripts — cài kèm
 case ",$REPOS," in *,lib,*) ;; *,pm,* | *,dev,* | *,tester,* | *,devops,*) REPOS=$REPOS,lib ;; esac
 
@@ -136,7 +147,7 @@ remotes() {
   if [ -n "${HOWLS_REMOTE_BASE:-}" ]; then echo "$HOWLS_REMOTE_BASE/howls-$1.git"; return; fi
   echo "git@github.com:howls-skills/howls-$1.git"
   echo "https://github.com/howls-skills/howls-$1.git"
-  echo "https://scm.howlpendragon.io.vn/howls-skills/howls-$1.git"
+  [ -z "$BACKUP" ] || echo "$BACKUP/howls-$1.git"
 }
 fetch() { # repo → SRC (directory holding the repo files at the chosen ref)
   local r=$1 c=$CACHE/howls-$1.git u ok=0 ref
@@ -148,7 +159,7 @@ fetch() { # repo → SRC (directory holding the repo files at the chosen ref)
     else git clone -q --bare "$u" "$c" 2>/dev/null; fi && { ok=1; break; }
   done
   [ $ok = 1 ] || die "howls-$r: every remote failed — private repo: add an SSH key or run \`gh auth setup-git\`"
-  case $u in *scm.howlpendragon*) warn "howls-$r: fetched from scm (stale backup)" ;; esac
+  [ -n "$BACKUP" ] && case $u in "$BACKUP"/*) warn "howls-$r: fetched from backup_remote (may be stale)" ;; esac
   case $REF in latest) ref=$(git -C "$c" tag --sort=-v:refname | head -1); [ -n "$ref" ] || ref=HEAD ;; *) ref=$REF ;; esac
   git -C "$c" rev-parse -q --verify "$ref^{commit}" >/dev/null || die "howls-$r: no ref $ref"
   SRC=$STAGE/src/$r; mkdir -p "$SRC"; git -C "$c" archive "$ref" | tar -x -C "$SRC" || die "howls-$r: export of $ref failed"
@@ -313,7 +324,7 @@ install() {
       pm | ba | dev | tester | devops | orca | lib) ;;
       herdr) warn "howls-herdr is deprecated — use orca (pm-orca)" ;;
       teacher) warn "howls-teacher: also run its own install.sh for the Python deps" ;;
-      *) die "unknown repo: $r" ;;
+      *) has "$EXTRA" "$r" || die "unknown repo: $r (personal repos go in extra_repos of $CONF)" ;;
     esac
   done
   [ -n "$FROM" ] && [ "$REF" != latest ] && warn "--from uses the working trees as they are; --ref ignored"
@@ -385,7 +396,7 @@ self_check() {
   commit "$P" init v1.0.0
   fail() { say "self-check: FAIL: $*"; sed 's/^/  | /' "$T/out"; exit 1; }
   t() { local m=$1; shift; "$@" || fail "$m"; }
-  run() { env HOME="$H" XDG_CACHE_HOME="$H/.cache" HOWLS_REMOTE_BASE="$T/remote" STUB_DIR="$T" PATH="$T/bin:$PATH" \
+  run() { env HOME="$H" XDG_CACHE_HOME="$H/.cache" XDG_CONFIG_HOME="$H/.config" HOWLS_REMOTE_BASE="$T/remote" STUB_DIR="$T" PATH="$T/bin:$PATH" \
     bash "$SELF" -y --repos pm,orca "$@" </dev/null >"$T/out" 2>&1; }
   fresh() {
     H=$T/$1; mkdir -p "$H/.agents/skills/foreign" "$H/.agents/skills/pm-orchestrate" "$H/.gemini/config"
@@ -446,6 +457,14 @@ self_check() {
   t "plugin dup: Claude root skipped" test ! -e "$H/.claude/skills/pm-init" -a ! -L "$H/.claude/skills/pm-init"
   t "plugin dup: uninstall hint" grep -q "claude plugin uninstall howls-pm@howls-skills" "$T/out"
   t "plugin dup: agents root installed" test -d "$H/.agents/skills/pm-init"
+
+  fresh conf; P=$T/remote/howls-x.git; git init -q "$P"; printf -- '---\nname: x-skill\n---\n' >"$P/SKILL.md"; commit "$P" init v1.0.0
+  mkdir -p "$H/.config/howls"; printf 'backup_remote=https://backup.invalid/org/\nextra_repos=x\n$(touch %s/pwned)=1\n' "$T" >"$H/.config/howls/install.conf"
+  run --repos pm,x --main agy --workers none || fail "extra_repos exit"
+  t "extra repo from install.conf installed" test -f "$H/.agents/skills/x-skill/SKILL.md"
+  t "install.conf is data, not code" test ! -e "$T/pwned"
+  run --repos pm,y --main agy --workers none && fail "repo outside extra_repos must be refused"
+  t "unknown repo names install.conf" grep -q "extra_repos of" "$T/out"
 
   fresh proj; P=$T/proj; git init -q "$P"; echo x >"$P/f"; commit "$P" init
   run --scope project --project "$P" --main agy --workers claude || fail "project exit"
