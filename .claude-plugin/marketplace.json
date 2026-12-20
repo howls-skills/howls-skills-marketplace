@@ -34,12 +34,12 @@
     },
     {
       "name": "howls-teacher",
-      "description": "Soạn tài liệu dạy học Toán tiếng Việt: giáo án chuyên đề, phiếu bài tập, đề kiểm tra, giải & chấm bài; bộ 7 file tài liệu mỗi buổi dạy Tin học (giáo án, slide, sản phẩm mẫu, đề luyện + đáp án, phiếu + đáp án); đặt/đổi chữ ký giáo viên bằng chat (howls-signature).",
+      "description": "Soạn tài liệu dạy học Toán tiếng Việt: giáo án chuyên đề, phiếu bài tập, đề kiểm tra, giải & chấm bài; bộ 7 file tài liệu mỗi buổi dạy Tin học (giáo án, slide, sản phẩm mẫu, đề luyện + đáp án, phiếu + đáp án); đặt/đổi chữ ký giáo viên bằng chat (howls-signature); xuất .tex và PDF bằng LaTeX khi được yêu cầu (latex-export).",
       "source": {
         "source": "url",
         "url": "https://github.com/howls-skills/howls-teacher.git"
       },
-      "version": "5.0.2",
+      "version": "5.1.0",
       "category": "education",
       "skills": [
         "./skills/howls-core",
@@ -50,7 +50,8 @@
         "./skills/math-worksheet",
         "./skills/math-lesson-plan",
         "./skills/math-solver-grader",
-        "./skills/it-lesson-plan"
+        "./skills/it-lesson-plan",
+        "./skills/latex-export"
       ]
     },
     {
